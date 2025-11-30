@@ -1,0 +1,34 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="CrossPlatformAutomationSuite" verbose="1" parallel="methods" thread-count="4">
+
+    <!-- 
+    The 'parallel="methods"' setting here enables TestNG to run the scenarios() 
+    DataProvider in the TestRunner class concurrently. 
+    'thread-count' sets the maximum number of threads (and concurrent browsers/devices)
+    that can run at the same time. Adjust this number based on your system capabilities.
+    -->
+
+    <listeners>
+        <!-- Optional: Use TestNG Listeners for extended reporting or retry mechanisms -->
+        <!-- Example: You can place a Custom Extent Report Listener here if needed,
+             but the Cucumber adapter handles most reporting. -->
+    </listeners>
+
+    <test name="SwagLabsCrossPlatformTests">
+        <!-- 
+        This test block will execute the TestRunner class.
+        The TestRunner finds all feature files and executes them according to the 
+        @CucumberOptions configured in that class.
+        -->
+        <classes>
+            <class name="core.runner.TestRunner" />
+        </classes>
+    </test>
+        <!-- 
+    NOTE: For running different configuration sets (e.g., dedicated Android vs. dedicated Web),
+    you can duplicate the <test> block, pointing to a different runner or 
+    using TestNG parameters if you had a parameterized runner setup. 
+    For the current dynamic framework, one TestRunner class is sufficient.
+    -->
+
+</suite>
