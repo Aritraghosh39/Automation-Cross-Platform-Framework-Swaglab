@@ -3,6 +3,8 @@ package core.driver;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -14,33 +16,38 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 
 public class DriverFactory {
 
+	private static Logger logger=LogManager.getFormatterLogger(DriverFactory.class);
 	private DriverFactory() {
 
 	}
 
 	public static void initializeDriver(Platform platform, Browser browser) {
-		WebDriver driver = null;
-
+	WebDriver driver = null;
 		try {
-
 			switch (platform) {
 			case WEB:
 				driver = createLocalWebDriver(browser);
-
+				DriverContext.setDriver(driver);
 				break;
 			case MOBILE_WEB:
-
+				//in case of mobile web browser type is shared
+				driver=createAppiumDriver(platform, browser);
+				DriverContext.setDriver(driver);
 				break;
 			case NATIVE_ANDROID:
-
+				//in case of native android browser is not use. browser=null
+				driver=createAppiumDriver(platform, null);
+				DriverContext.setDriver(driver);
 				break;
 
 			default:
+				logger.error("No platform found. /UNABLE TO SET UP DRIVER FROM DRIVER_FACTORY ");
 				break;
 			}
 
 		} catch (Exception e) {
-			// TODO: handle exception
+			logger.error("UNABLE TO SET UP DRIVER FROM DRIVER_FACTORY");
+			e.printStackTrace();
 		}
 
 	}
@@ -78,29 +85,11 @@ public class DriverFactory {
 		return driver;
 	}
 
-	// helper method for mobile web
-//	private static WebDriver createAppiumDriver(Platform platform, Browser browser) throws Exception {
-//
-//		URL url = new URL(ConfigReader.getURL());
-//		UiAutomator2Options options = new UiAutomator2Options().setPlatformName("Android")
-//				.setDeviceName(ConfigReader.getAndriodDeviceName()).setAutomationName("UiAutomator2");
-//		switch (platform) {
-//		case NATIVE_ANDROID:
-//			options.setApp(ConfigReader.getNativeAppPath());
-//			return new AppiumDriver(options);
-//
-//		case MOBILE_WEB:
-//			
-//			return new AppiumDriver(url, options);
-//
-//		default:
-//			throw new RuntimeException("Invalid platform for Appium: " + platform);
-//		}
-//
-//	}
-	
-	// src/test/java/core/driver/DriverFactory.java
-
+	/*
+	 * Method to create Appiun driver
+	 * 
+	 * 
+	 * */
 	private static WebDriver createAppiumDriver(Platform platform, Browser browser) throws MalformedURLException {
 	    URL appiumServerURL = new URL(ConfigReader.getURL()); 
 
@@ -118,8 +107,8 @@ public class DriverFactory {
 	            .setAppActivity("com.saucelabs.mydemoapp.android.MainActivity");
 	        
 	    } else if (platform == Platform.MOBILE_WEB) {
-	        // Set browser capability (assuming your Browser enum provides the lowercase name)
-	        caps.withBrowserName(browser.getName()); 
+	        // Set browser capability
+	        caps.withBrowserName(browser.getName().toLowerCase()); 
 	    } else {
 	        throw new IllegalArgumentException("Invalid platform for Appium driver: " + platform);
 	    }

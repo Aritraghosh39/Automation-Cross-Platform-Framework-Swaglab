@@ -25,8 +25,7 @@ public final class DriverContext {
      */
 	private static ThreadLocal<WebDriver> THREAD_LOCAL_DRIVER_INSTANCES=new ThreadLocal<WebDriver>();
 	
-	//need to replace with log4j
-	//private static final Logg
+	
 	private static Logger logger=LogManager.getLogger(DriverContext.class);
 	
 	//Singleton Design Pattern
