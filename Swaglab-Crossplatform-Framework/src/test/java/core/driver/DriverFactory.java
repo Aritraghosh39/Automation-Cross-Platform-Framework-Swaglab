@@ -91,7 +91,7 @@ public class DriverFactory {
 	 * 
 	 * */
 	private static WebDriver createAppiumDriver(Platform platform, Browser browser) throws MalformedURLException {
-	    URL appiumServerURL = new URL(ConfigReader.getURL()); 
+	    URL appiumServerURL = new URL(ConfigReader.getAppiumServerURL()); 
 
 	    // Instantiate the specific options class
 	    UiAutomator2Options caps = new UiAutomator2Options()

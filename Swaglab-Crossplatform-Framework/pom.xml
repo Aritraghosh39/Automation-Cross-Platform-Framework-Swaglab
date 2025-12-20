@@ -7,29 +7,50 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
 		<selenium.version>4.20.0</selenium.version>
-		<appium.java.client.version>9.5.0</appium.java.client.version>
-
+		<appium.java.client.version>9.2.3</appium.java.client.version>
 		<cucumber.version>7.18.0</cucumber.version>
 		<testng.version>7.10.2</testng.version>
-
 		<rest-assured.version>5.4.0</rest-assured.version>
-
 		<webdrivermanager.version>5.8.0</webdrivermanager.version>
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
 	</properties>
 
 	<dependencies>
+		<!-- 1. Selenium Java Core -->
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
 			<version>${selenium.version}</version>
 		</dependency>
 
+		<!-- 2. Appium Java Client with Strict Exclusions -->
 		<dependency>
 			<groupId>io.appium</groupId>
 			<artifactId>java-client</artifactId>
 			<version>${appium.java.client.version}</version>
+			<exclusions>
+				<!-- Exclude legacy Selenium modules that Appium might try to pull in -->
+				<exclusion>
+					<groupId>org.seleniumhq.selenium</groupId>
+					<artifactId>selenium-support</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.seleniumhq.selenium</groupId>
+					<artifactId>selenium-api</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.seleniumhq.selenium</groupId>
+					<artifactId>selenium-remote-driver</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- 3. Re-add Selenium Support explicitly to match core version -->
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-support</artifactId>
+			<version>${selenium.version}</version>
 		</dependency>
 
 		<dependency>
@@ -94,7 +115,6 @@
 			<version>1.14.0</version>
 			<scope>test</scope>
 		</dependency>
-
 	</dependencies>
 
 	<build>
@@ -108,7 +128,6 @@
 					<target>${maven.compiler.target}</target>
 				</configuration>
 			</plugin>
-
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>

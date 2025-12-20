@@ -26,6 +26,12 @@ public class AndroidLoginPage implements ILoginPage {
 	}
 	
 	@Override
+	public void navigateToLoginPage() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	@Override
 	public void enterUsername(String uNameStr) {
 		userNameEle.sendKeys(uNameStr);
 	}

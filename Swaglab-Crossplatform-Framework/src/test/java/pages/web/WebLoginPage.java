@@ -5,6 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+
+import core.config.ConfigReader;
 import pages.pomInterfaces.ILoginPage;
 
 /**
@@ -23,8 +25,14 @@ public class WebLoginPage implements ILoginPage{
 	WebElement logInEle;
 	
 	public WebLoginPage(WebDriver driver) {
-		driver=this.driver;
+		this.driver=driver;
 		PageFactory.initElements(driver, this);
+	}
+	
+	@Override
+	public void navigateToLoginPage() {
+		System.out.println(driver.hashCode());
+		driver.get(ConfigReader.getURL());	
 	}
 	
 	@Override

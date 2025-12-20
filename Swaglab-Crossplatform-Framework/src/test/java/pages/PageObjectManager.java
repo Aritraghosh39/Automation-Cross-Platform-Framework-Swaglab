@@ -18,7 +18,7 @@ import pages.web.WebLoginPage;
 public class PageObjectManager {
 	
 	// This ensures each thread stores its own unique Platform value.
-	private static ThreadLocal<Platform> PLATFORM_THREAD_LOCAL;
+	private static ThreadLocal<Platform> PLATFORM_THREAD_LOCAL=new ThreadLocal<>();
 	
 	private PageObjectManager() {
 		// TODO Auto-generated constructor stub
@@ -45,8 +45,11 @@ public class PageObjectManager {
      */
 	public static ILoginPage getILoginPage() {
 		WebDriver driver=DriverContext.getDriver();	
-		if(getPlatform()==Platform.WEB || getPlatform()==Platform.MOBILE_WEB)
+		if(getPlatform()==Platform.WEB || getPlatform()==Platform.MOBILE_WEB) {
+			System.out.println(" Crateing WEB "+driver.hashCode());
 			return new WebLoginPage(driver);
+			
+		}
 		else if (getPlatform()==Platform.NATIVE_ANDROID)
 			return new AndroidLoginPage(driver);	
 		else 

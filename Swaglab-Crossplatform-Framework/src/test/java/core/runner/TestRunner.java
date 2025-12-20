@@ -17,7 +17,7 @@ import org.testng.annotations.DataProvider;
         "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:" 
     },
     // Allows you to run tags like @smoke, @regression
-    tags = "@login" 
+    tags = "@LogIn" 
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 

@@ -24,7 +24,7 @@ public class ConfigReader {
 	public static Platform getPlatformName() {
 		Platform platform = null;
 		try {
-			platform = Platform.valueOf(getProperty("platform.name").toUpperCase());
+			platform = Platform.valueOf(getProperty("platform.name").trim().toUpperCase());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -45,6 +45,15 @@ public class ConfigReader {
 	public static String getURL() {
 		try {
 			return getProperty("URL");
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+	
+	public static String getAppiumServerURL() {
+		try {
+			return getProperty("AppiumServerURL");
 		} catch (Exception e) {
 			e.printStackTrace();
 			return null;
